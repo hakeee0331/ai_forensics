@@ -37,7 +37,8 @@
 - [005 출력부 전이학습](docs/catnet/EXP_kimjaehak_005_catnet_transfer_learning.md)·[006 전체 파인튜닝](docs/catnet/EXP_kimjaehak_006_catnet_finetuning.md): 2026-11-22 A100 저장 출력 검토 완료. 각각 코드 셀 15개·오류 0개·그림 13개·테스트 2,257행을 확인함. 005는 epoch 15 선택, JPEG100 개선과 JPEG75·CocoGlide 악화를 함께 기록함. 006은 5 epoch 학습 후 개선 없이 epoch 0 선택으로 학습 개선에 실패함. 체크포인트 재로드 오차는 둘 다 0이며 Drive 보관·팀원 시각 검토 확인은 남아 있음. [실행·보관 안내](docs/catnet_training.md)를 따름.
 - 2026-11-23 기준 005·006 체크포인트는 작성자 확인으로 Drive 미업로드 상태임. 원본 파일이 남아 있으면 기존 경로로 복사해 해시를 검증함. 다음 학습 노트북부터 [실행 안내](docs/workflow.md#학습-체크포인트-보관)의 모델별 경로와 자동 보관 절차를 반영해야 함.
 - [byhyun 003 고정 품질 재저장 RGB U-Net](docs/rgb_unet/EXP_byhyun_003_fixed_quality_rgb_unet.md): Colab 저장 출력 검토 완료(2026-11-27). AutoSplice val 조작 이미지의 마스크 안·밖 고주파 측정과 입력 Q75 재저장 RGB U-Net 결과를 기록함. 제안서 범위 밖 추가 실험이며 시드 42 한 번의 결과임.
-- [byhyun 004 노이즈 잔차 채널 U-Net](docs/rgb_unet/EXP_byhyun_004_noise_residual_unet.md): Colab 저장 출력 검토 완료(2026-11-27). 003 입력에 노이즈 잔차 채널을 더함. 사전 지정 기준은 충족했으나 시드·epoch 수가 분리되지 않아 효과는 미확정임. byhyun의 다음 새 실험 번호는 005임.
+- [byhyun 004 노이즈 잔차 채널 U-Net](docs/rgb_unet/EXP_byhyun_004_noise_residual_unet.md): Colab 저장 출력 검토 완료(2026-11-27). 003 입력에 노이즈 잔차 채널을 더함. 사전 지정 기준은 충족했으나 시드·epoch 수가 분리되지 않아 효과는 미확정임. 위치 신호 기준의 효과는 [005](docs/rgb_unet/EXP_byhyun_005_localization_diagnosis.md)에서 확인함.
+- [byhyun 005 위치 진단](docs/rgb_unet/EXP_byhyun_005_localization_diagnosis.md): Colab 저장 출력 검토 완료(2026-11-29). 003·004 체크포인트로 CocoGlide 쌍 차이 AUC 등 진단 지표를 계산함. 003은 0.7469로 위치 신호가 있고, 004는 −0.0066(95% 구간 −0.0216~+0.0086)으로 사전 기준 1을 충족하지 못해 노이즈 채널 효과는 확인되지 않음. 모델 학습은 없으며 시드 42 한 번의 결과임. byhyun의 다음 새 실험 번호는 006임.
 
 ### 로컬 데이터 준비
 
