@@ -9,6 +9,7 @@ Thumbs.db
 
 # Python environments / caches
 .venv/
+.local-experiments/
 venv/
 env/
 __pycache__/
