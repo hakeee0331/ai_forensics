@@ -73,6 +73,8 @@ kimjihwan 002~004는 AutoSplice train 조작 이미지(JPEG100, 정상 제외)�
 
 ## EDA
 
+- [kimjaehak 008 로컬 입력·ELA 분석](eda/EXP_kimjaehak_008_cocoglide_input_analysis.md): 완료(2026-11-27). 1,612장·16,120조건행의 입력·ELA 분석. 모델 성능과 구분함. 원본 PNG와 JPEG100 4:4:4의 CocoGlide ELA 픽셀 AUC는 각각 0.489882·0.490530임.
+
 | 분석·보고서 | 데이터셋 | 주요 확인 내용 | 상태 | 노트북 |
 | --- | --- | --- | --- | --- |
 | [EXP_kimjaehak_007_colab_environment_check](eda/EXP_kimjaehak_007_colab_environment_check.md) | 합성 JPEG·마스크 | Colab 기본 환경·세 U-Net·CAT-Net 추가 의존성 및 작은 배치 검증 | 완료 · Tesla T4, 재로드 최대 오차 0.0, CAT-Net 출력부 갱신 통과 (2026-11-24) | [노트북](../notebooks/eda/EXP_kimjaehak_007_colab_environment_check.ipynb) |
@@ -103,3 +105,20 @@ EDA에는 모델 성능 점수를 만들지 않고 분석 보고서와 노트북
 | [EXP_kimjaehak_003_catnet_pretrained_check_singleImage](catnet/EXP_kimjaehak_003_catnet_pretrained_check_singleImage.md) | CAT-Net v2 | AutoSplice train, JPEG 100, 39406_0.jpg | 원본 256×374, 임계값 0.5, bilinear 복원 후 패딩 제거 | 1 / 0 | 0.906346 | 0.828732 | 미측정 | 완료: 단일 이미지 동작 확인 | [노트북](../notebooks/catnet/EXP_kimjaehak_003_catnet_pretrained_check_singleImage.ipynb) |
 
 가중치 strict 로드의 누락·추가 키는 0개임. TP 8,105·FP 1,659·FN 16·TN 85,964를 확인함. 공통 코드·분할 버전은 기존 버전을 사용했다는 실행자 확인에 근거하며, 실행번호와 재현 정보의 한계는 개별 보고서에 기록함.
+
+## 로컬 탐색적 입력 진단 — 2026-11-27
+
+[009 고정 모델 입력 비교](catnet/EXP_kimjaehak_009_cocoglide_local_inference.md)([노트북](../notebooks/catnet/EXP_kimjaehak_009_cocoglide_local_inference.ipynb)) 완료. M4 Pro MPS에서 기존 CAT-Net·kimjihwan 007·008 가중치의 입력만 바꾸어 9,956회 추론함. 새 학습·임계값 선택은 하지 않음. CocoGlide 정상·조작 각512장, 임계값0.5·이미지별 평균임. 007·008은 탐색적 개선 모델이며 RGB/ELA 기본 비교를 대체하지 않음. 모델과 입력의 효과를 구분하며 test에서 유리한 조건을 최종 규약으로 선택하지 않음.
+
+| 고정 모델 | CocoGlide 입력 | F1 | IoU | 정상 픽셀 오탐률 |
+| --- | --- | ---: | ---: | ---: |
+| kimjihwan 007 RGB+ELA | 원본 PNG | 0.368544 | 0.264213 | 0.912221 |
+| kimjihwan 007 RGB+ELA | JPEG100 444 | 0.366923 | 0.262798 | 0.921624 |
+| kimjihwan 007 RGB+ELA | JPEG100 420 | 0.374484 | 0.269797 | 0.820364 |
+| kimjihwan 008 RGB+ELA | 원본 PNG | 0.419421 | 0.311173 | 0.523546 |
+| kimjihwan 008 RGB+ELA | JPEG100 444 | 0.414937 | 0.306906 | 0.526806 |
+| kimjihwan 008 RGB+ELA | JPEG100 420 | 0.431263 | 0.330159 | 0.311373 |
+| CAT-Net 사전학습 | JPEG100 444 | 0.363896 | 0.287980 | 0.166196 |
+| CAT-Net 사전학습 | JPEG100 420 | 0.361661 | 0.286333 | 0.161855 |
+
+원본 PNG와 JPEG100 444의 U-Net 성능 차이는 작음. 서브샘플링 변경의 영향은 모델별로 달랐음. CAT-Net은 픽셀 AUC 0.788090으로 U-Net007의 전체 칠하기와 다른 양상임. 세부 AUC·쌍 비교·95% 구간·AutoSplice val 대조·시각화·환경은 보고서에 기록함. 개선 가능성과 독립 데이터 일반화 입증을 구분함.
