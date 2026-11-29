@@ -51,9 +51,9 @@ AutoSplice는 [고정 분할 CSV](../scripts/splits/autosplice_seed42.csv)를 �
 
 006은 epoch 1 평균 train loss 22,663.437917, epoch 1~5 val F1·IoU·정상 FPR 모두 0으로 검출 성능이 붕괴함. val loss가 학습 전보다 개선되지 않아 epoch 0으로 복원함. 저장·재로드·평가 절차의 완료와 학습 개선 실패를 구분함. 후속 조건은 train·val에서 검토하고 테스트로 임계값·학습률을 고르지 않음.
 
-## U-Net 입력 압축 이력 통일·노이즈 채널 추가 실험 — 2026-11-27
+## U-Net 입력 압축 이력 통일·채널 추가 실험 — byhyun 003~006 (2026-11-29)
 
-byhyun 003·004는 AutoSplice train 조작 이미지(JPEG100, 정상 제외)로 학습한 ResNet-50 U-Net이며 손실 `bce_dice`, 시드 42, T4에서 실행함. 학습과 평가 모두 입력을 Q75·4:2:0으로 재저장하고(004는 재저장한 이미지의 휘도에서 3×3 중앙값 필터 잔차를 4번째 채널로 추가), 평가는 임계값 0.5·원본 해상도·이미지별 평균이며 CocoGlide는 PNG→JPEG100·4:4:4로 변환한 뒤 Q75로 재저장함. 두 실험은 제안서 이후의 추가 실험임. 003은 방법 선택에 val만 썼으나 004의 설계는 003의 CocoGlide 테스트 결과를 보고 세운 탐색적 결과임. 시드 1개이고 003과 004의 best epoch가 다르므로(13, 20) 노이즈 채널의 효과로 단정하지 않음. 입력 재저장 여부가 다른 위 보고서들의 결과와 같은 조건으로 순위를 매기지 않음.
+[byhyun 005](rgb_unet/EXP_byhyun_005_localization_diagnosis.md)는 학습 없이 003·004 체크포인트로 CocoGlide 위치 신호를 진단함(쌍 차이 AUC: 003 0.7469, 004 0.7403, 차이 −0.0066, 95% 구간 −0.0216~+0.0086). 노이즈 채널의 위치 신호 개선은 확인되지 않아 점수표에 넣지 않음. [byhyun 006](rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.md)은 003에 ELA 채널(Q75 재저장 이미지에서 계산)을 더한 RGB+ELA U-Net이며 ELA 설정은 quality 90·scale 15·subsampling 2, 시드 42, best epoch 9(val F1 0.7770)임. 003 대비 AutoSplice F1이 세 품질 모두 약 0.05 낮고 CocoGlide F1은 비슷하며 정상 오탐률은 올랐음. 005·006의 설계는 003·004의 test 결과를 본 뒤 세운 탐색적 실험이며, 006의 마스크 크기별·임계값 분석은 학습 없이 test를 본 탐색적 분석이라 점수표에 넣지 않고 [보고서](rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.md) 9절에 기록함. 시드 1개이므로 0.01 안팎의 차이는 해석하지 않고 입력이 다른 실험끼리 순위를 매기지 않음.
 
 | 실험·보고서 | 모델 | 데이터셋·분할 | 평가 조건 | 조작/정상 수 | Pixel F1 | IoU | 정상 픽셀 오탐률 | 상태 | 노트북 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -69,6 +69,12 @@ byhyun 003·004는 AutoSplice train 조작 이미지(JPEG100, 정상 제외)로 
 | [byhyun 004](rgb_unet/EXP_byhyun_004_noise_residual_unet.md) | RGB+노이즈 잔차 U-Net + Q75 재저장 | AutoSplice test | 정상 JPEG 원본, Q75 재저장, 임계값 0.5 | 0 / 228 | 해당 없음 | 해당 없음 | 0.251289 | 완료: 저장 출력 확인 | [노트북](../notebooks/rgb_unet/EXP_byhyun_004_noise_residual_unet.ipynb) |
 | [byhyun 004](rgb_unet/EXP_byhyun_004_noise_residual_unet.md) | RGB+노이즈 잔차 U-Net + Q75 재저장 | CocoGlide external_test | PNG→JPEG100, 4:4:4, Q75 재저장, 임계값 0.5 | 512 / 0 | 0.449228 | 0.359999 | 해당 없음 | 완료: 저장 출력 확인 | [노트북](../notebooks/rgb_unet/EXP_byhyun_004_noise_residual_unet.ipynb) |
 | [byhyun 004](rgb_unet/EXP_byhyun_004_noise_residual_unet.md) | RGB+노이즈 잔차 U-Net + Q75 재저장 | CocoGlide external_test | PNG→JPEG100, 4:4:4, Q75 재저장, 임계값 0.5 | 0 / 512 | 해당 없음 | 해당 없음 | 0.127024 | 완료: 저장 출력 확인 | [노트북](../notebooks/rgb_unet/EXP_byhyun_004_noise_residual_unet.ipynb) |
+| [byhyun 006](rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.md) | RGB+ELA U-Net + Q75 재저장 | AutoSplice test | JPEG100, Q75 재저장, 임계값 0.5 | 335 / 0 | 0.800501 | 0.706332 | 해당 없음 | 완료: 저장 출력 확인 | [노트북](../notebooks/rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.ipynb) |
+| [byhyun 006](rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.md) | RGB+ELA U-Net + Q75 재저장 | AutoSplice test | JPEG90, Q75 재저장, 임계값 0.5 | 335 / 0 | 0.807587 | 0.714294 | 해당 없음 | 완료: 저장 출력 확인 | [노트북](../notebooks/rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.ipynb) |
+| [byhyun 006](rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.md) | RGB+ELA U-Net + Q75 재저장 | AutoSplice test | JPEG75, Q75 재저장, 임계값 0.5 | 335 / 0 | 0.801076 | 0.708372 | 해당 없음 | 완료: 저장 출력 확인 | [노트북](../notebooks/rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.ipynb) |
+| [byhyun 006](rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.md) | RGB+ELA U-Net + Q75 재저장 | AutoSplice test | 정상 JPEG 원본, Q75 재저장, 임계값 0.5 | 0 / 228 | 해당 없음 | 해당 없음 | 0.313531 | 완료: 저장 출력 확인 | [노트북](../notebooks/rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.ipynb) |
+| [byhyun 006](rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.md) | RGB+ELA U-Net + Q75 재저장 | CocoGlide external_test | PNG→JPEG100, 4:4:4, Q75 재저장, 임계값 0.5 | 512 / 0 | 0.415186 | 0.325120 | 해당 없음 | 완료: 저장 출력 확인 | [노트북](../notebooks/rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.ipynb) |
+| [byhyun 006](rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.md) | RGB+ELA U-Net + Q75 재저장 | CocoGlide external_test | PNG→JPEG100, 4:4:4, Q75 재저장, 임계값 0.5 | 0 / 512 | 해당 없음 | 해당 없음 | 0.156976 | 완료: 저장 출력 확인 | [노트북](../notebooks/rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.ipynb) |
 
 ## EDA
 

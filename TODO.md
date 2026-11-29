@@ -38,7 +38,8 @@
 - 2026-11-23 기준 005·006 체크포인트는 작성자 확인으로 Drive 미업로드 상태임. 원본 파일이 남아 있으면 기존 경로로 복사해 해시를 검증함. 다음 학습 노트북부터 [실행 안내](docs/workflow.md#학습-체크포인트-보관)의 모델별 경로와 자동 보관 절차를 반영해야 함.
 - [byhyun 003 고정 품질 재저장 RGB U-Net](docs/rgb_unet/EXP_byhyun_003_fixed_quality_rgb_unet.md): Colab 저장 출력 검토 완료(2026-11-27). AutoSplice val 조작 이미지의 마스크 안·밖 고주파 측정과 입력 Q75 재저장 RGB U-Net 결과를 기록함. 제안서 범위 밖 추가 실험이며 시드 42 한 번의 결과임.
 - [byhyun 004 노이즈 잔차 채널 U-Net](docs/rgb_unet/EXP_byhyun_004_noise_residual_unet.md): Colab 저장 출력 검토 완료(2026-11-27). 003 입력에 노이즈 잔차 채널을 더함. 사전 지정 기준은 충족했으나 시드·epoch 수가 분리되지 않아 효과는 미확정임. 위치 신호 기준의 효과는 [005](docs/rgb_unet/EXP_byhyun_005_localization_diagnosis.md)에서 확인함.
-- [byhyun 005 위치 진단](docs/rgb_unet/EXP_byhyun_005_localization_diagnosis.md): Colab 저장 출력 검토 완료(2026-11-29). 003·004 체크포인트로 CocoGlide 쌍 차이 AUC 등 진단 지표를 계산함. 003은 0.7469로 위치 신호가 있고, 004는 −0.0066(95% 구간 −0.0216~+0.0086)으로 사전 기준 1을 충족하지 못해 노이즈 채널 효과는 확인되지 않음. 모델 학습은 없으며 시드 42 한 번의 결과임. byhyun의 다음 새 실험 번호는 006임.
+- [byhyun 005 위치 진단](docs/rgb_unet/EXP_byhyun_005_localization_diagnosis.md): Colab 저장 출력 검토 완료(2026-11-29). 003·004 체크포인트로 CocoGlide 쌍 차이 AUC 등 진단 지표를 계산함. 003은 0.7469로 위치 신호가 있고, 004는 −0.0066(95% 구간 −0.0216~+0.0086)으로 사전 기준 1을 충족하지 못해 노이즈 채널 효과는 확인되지 않음. 모델 학습은 없으며 시드 42 한 번의 결과임.
+- [byhyun 006 고정 품질 재저장 RGB+ELA U-Net](docs/rgb_ela_unet/EXP_byhyun_006_fixed_quality_rgb_ela_unet.md): Colab 저장 출력 검토 완료(2026-11-29). 003 입력에 ELA 채널(Q75 재저장 이미지에서 계산)을 더함. 003 대비 AutoSplice F1이 약 0.05 낮고 CocoGlide F1은 비슷하며 정상 오탐률은 올라 ELA 추가의 이득은 확인되지 않음. 쌍 차이 AUC는 계산하지 않아 사전 기준 1은 판정하지 못함. 학습 없이 제안서 5.4의 마스크 크기별 분석과 임계값 분석(test를 본 탐색적 분석)을 함께 기록함. 제안서 범위 밖 추가 실험이며 시드 42 한 번의 결과임. byhyun의 다음 새 실험 번호는 007임. 
 
 ### 로컬 데이터 준비
 
