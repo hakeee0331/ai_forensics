@@ -173,3 +173,14 @@ AutoSplice Q100 성능과 외부 실패 양상이 005와 비슷함. CocoGlide Q9
 ## AutoSplice 학습 원본–조작본 점검 — 2026-11-30
 
 [014 분석](eda/EXP_kimjaehak_014_autosplice_train_pair_audit.md) · [노트북](../notebooks/eda/EXP_kimjaehak_014_autosplice_train_pair_audit.ipynb). train 2,925쌍에서 Q75 후 평균 RGB 차이는 마스크 안 67.649408, 바깥 2.552323, 경계에서 떨어진 배경 0.160163임. 광범위한 배경 변화가 일반적이라는 가설은 지지되지 않음. CocoGlide를 읽지 않은 학습 데이터 진단이며 모델 성능 점수가 아님.
+
+## 원본–조작본 쌍 학습 — 2026-11-30
+
+[015 보고서](rgb_unet/EXP_kimjaehak_015_rgb_unet_paired_consistency.md) · [노트북](../notebooks/rgb_unet/EXP_kimjaehak_015_rgb_unet_paired_consistency.ipynb). 013 정상 포함 모델에서 기존 학습 지속과 원본–조작본 쌍 일관성 학습을 비교함. 두 조건 각각 2,257장 평가·그림 검토 완료. 조건은 013 외부 평가 전에 정함.
+
+| 조건 | 선택 epoch | AutoSplice Q100 F1 | CocoGlide F1 | CocoGlide IoU | CocoGlide 정상 오탐률 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 기존 학습 지속 | 1 | 0.865560 | 0.328122 | 0.263738 | 0.036972 |
+| 원본–조작본 쌍 학습 | 3 | 0.862353 | 0.284753 | 0.227298 | 0.022179 |
+
+**위치 검출 개선 실패함.** 정상 오탐률과 함께 재현율도 0.311497→0.255619로 낮아짐. 세부 품질별 결과·검증·해시·실패 사례는 보고서에 기록함.
