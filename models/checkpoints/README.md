@@ -16,7 +16,10 @@
 | EXP_kimjaehak_015_rgb_unet_paired_consistency | continuation, paired_consistency | [015 실행·보관 기록](../../docs/rgb_unet/EXP_kimjaehak_015_rgb_unet_paired_consistency.md) |
 | EXP_kimjaehak_016_rgb_unet_resampling_robustness | plain, resize_aug | [016 실행·보관 기록](../../docs/rgb_unet/EXP_kimjaehak_016_rgb_unet_resampling_robustness.md) |
 | EXP_kimjaehak_017_rgb_unet_encoder_freeze | frozen_encoder, last_stage | [017 실행·보관 기록](../../docs/rgb_unet/EXP_kimjaehak_017_rgb_unet_encoder_freeze.md) |
+| EXP_kimjaehak_019_rgb_unet_noiseprint | rgb_zero, rgb_noiseprint | [019 실행·보관 기록](../../docs/rgb_unet/EXP_kimjaehak_019_rgb_unet_noiseprint.md) |
 
 위 로컬 실험의 체크포인트는 로컬 보관이며 Drive 업로드는 수행하지 않음. Colab에서 사용할 때는 공유 Drive의 `AI_Forensics/project/models/checkpoints/` 아래 같은 상대 경로로 업로드하고 파일 해시를 대조함. `best.pt`의 `state_dict`를 해당 노트북과 같은 모델 구조에 로드함.
 
 이 안내는 로컬 U-Net 체크포인트를 대상으로 함. 기존 CAT-Net 파일명·보관 여부는 각 CAT-Net 보고서의 기록을 따름.
+
+019의 노이즈 입력을 사용하려면 [Noiseprint++ 가중치](../pretrained/noiseprintpp/README.md)도 함께 보관해야 함.

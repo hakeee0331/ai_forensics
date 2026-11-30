@@ -210,3 +210,14 @@ AutoSplice Q100 성능과 외부 실패 양상이 005와 비슷함. CocoGlide Q9
 ## CocoGlide 원본–조작본 점검 — 2026-11-30
 
 [018 분석](eda/EXP_kimjaehak_018_cocoglide_pair_audit.md) · [노트북](../notebooks/eda/EXP_kimjaehak_018_cocoglide_pair_audit.ipynb). 외부 테스트 512쌍을 사후 진단함. 원본 PNG의 마스크 안·밖 평균 RGB 차이는 52.005382·0.270526이고, 바깥에서 차이 4 초과 픽셀은 없음. 광범위한 배경 변경이 일반적이라는 가설은 지지되지 않음. 정상 원본을 사용하는 진단이며 모델 성능 점수가 아님.
+
+## 학습된 노이즈 특징 입력 — 2026-11-30
+
+[019 보고서](rgb_unet/EXP_kimjaehak_019_rgb_unet_noiseprint.md) · [노트북](../notebooks/rgb_unet/EXP_kimjaehak_019_rgb_unet_noiseprint.ipynb). RGB+0과 RGB+고정 Noiseprint++의 동일4채널 U-Net을 비교함. 각2,257장 평가·그림4개 검토 완료.
+
+| 조건 | 선택 epoch | AutoSplice Q100 F1 | CocoGlide F1 | IoU | 정상 오탐률 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RGB+0 | 14 | 0.857832 | 0.323525 | 0.257919 | 0.036318 |
+| RGB+Noiseprint++ | 14 | 0.840592 | 0.296169 | 0.234218 | 0.025915 |
+
+노이즈 추가는 정상 오탐을 줄였으나 위치 검출도 악화됨. 기존013 기준보다 낮아 개선 실패로 판단함.
