@@ -28,7 +28,7 @@
 - [002 데이터 EDA](docs/eda/EXP_kimjaehak_002_dataset_eda.md): Colab 실행·출력 검토 완료. 이미지 14,160개·마스크 2,222개의 읽기·값·대응 크기 오류와 파일·RGB 해시 중복은 0개임. AutoSplice train 전체에서 256×256 크롭이 가능하지만 학습 크기는 미확정임.
 - [003 CAT-Net 단일 이미지 확인](docs/catnet/EXP_kimjaehak_003_catnet_pretrained_check_singleImage.md): 모델 로드·train 한 장의 입력·추론·시각화·평가 완료. F1 0.906346, IoU 0.828732는 단일 이미지 결과이며 전체 성능이 아님.
 - [004 CAT-Net 전체 테스트 평가](docs/catnet/EXP_kimjaehak_004_catnet_pretrained_evaluation.md): AutoSplice test·CocoGlide 전체 2,257장 집계와 그림 18개 검토 완료. CocoGlide F1 0.363874·IoU 0.287961·정상 픽셀 오탐률 0.166143이며 PNG→JPEG100·4:4:4 입력 조건과 한계를 기록함.
-- 001·002·003·004·005·006·007은 저장 출력 검토를 마쳐 보존함. kimjaehak의 008·009 로컬 분석도 완료했으며 다음 새 실험 번호는 010임. 새 파일 작성 직전에 번호 충돌을 확인함. 실행 환경·코드 버전·측정값·검증 한계는 각 보고서에 기록함.
+- 001~009의 저장 출력 검토를 마쳐 보존함. kimjaehak의 010~011 노트북과 보고서를 등록함. 011은 원본 가중치 미확보로 보류함. 다음 새 실험 번호는 012임. 새 파일 작성 직전에 번호 충돌을 확인함. 실행 상태·환경·측정값은 각 보고서를 따름.
 - [byhyun 001 전처리 실데이터 검증](docs/eda/EXP_byhyun_001_preprocessing_check.md): Colab 저장 출력 검토 완료. AutoSplice에서 ELA·크롭 처리와 평가 규칙 관련 개수를 확인하고 ELA 후보와 크롭 크기를 제안함. 모델 성능은 측정하지 않음.
 - [byhyun 002 전처리 패딩·입력 검증](docs/eda/EXP_byhyun_002_preprocessing_padding_check.md): Colab 저장 출력 검토 완료. 수정된 입력 검사와 `pad_image`·`unpad_image`를 합성 입력과 AutoSplice val 조작 이미지 361장에서 확인함. 모델 성능은 측정하지 않음. byhyun의 새 실험 번호는 003임.
 - [kimjihwan 001 U-Net 동작 확인](docs/rgb_unet/EXP_kimjihwan_001_unet_pipeline_check.md): Colab 저장 출력 검토 완료(2026-11-20). ResNet-50 U-Net의 3·6채널 입력, 작은 배치 학습, 체크포인트 재로드, 원본 해상도 추론과 평가 함수 연결이 A100에서 모두 동작함. 학습 설정은 임시값이며 기본 실험·성능 측정이 아님.
@@ -98,5 +98,6 @@
 | T16 | 모델 출력·지표 저장 구조 검토 | 미정 | 보류 | CAT-Net 체크포인트 Drive 경로는 안내에 기록함. 예측 이미지·지표 JSON 등 나머지 저장 위치·재현 방법·Git 제외 범위는 별도 합의 |
 | T20 | 에이전트의 VS Code·Colab 실행 연동 | 미정 | 보류 | 현재 수동 실행 흐름을 확인한 뒤 원격 코드 전달·셀 실행·출력 회수 자동화 범위를 검토 |
 | T23 | CocoGlide 로컬 입력 진단·일반화 한계 분석 | kimjaehak | 검토 필요 | 008 입력·ELA 분석, 009 고정 모델 입력 비교·CPU/MPS 대조, 보고서·환경 정리 안내. 탐색적 개선과 독립 일반화 검증을 구분 |
+| T24 | CAT-Net JPEG 품질·추론 시간·면적별 평가 | kimjaehak | 검토 필요 | [010 사전학습·저장 출력 분석](docs/catnet/EXP_kimjaehak_010_catnet_area_quality_latency.md)의 품질별 3,072건·시간·005/006 면적 분석 완료. 005 원본 가중치 미확보로 [011](docs/catnet/EXP_kimjaehak_011_catnet_head_quality_latency.md)은 보류 |
 
 새 작업은 ID, 우선순위, 담당, 상태, 완료 조건을 붙여 추가한다. 수행한 작업만 완료로 표시하고 실험이 생기면 해당 노트북·보고서 링크도 남긴다.
