@@ -17,6 +17,7 @@
 | EXP_kimjaehak_016_rgb_unet_resampling_robustness | plain, resize_aug | [016 실행·보관 기록](../../docs/rgb_unet/EXP_kimjaehak_016_rgb_unet_resampling_robustness.md) |
 | EXP_kimjaehak_017_rgb_unet_encoder_freeze | frozen_encoder, last_stage | [017 실행·보관 기록](../../docs/rgb_unet/EXP_kimjaehak_017_rgb_unet_encoder_freeze.md) |
 | EXP_kimjaehak_019_rgb_unet_noiseprint | rgb_zero, rgb_noiseprint | [019 실행·보관 기록](../../docs/rgb_unet/EXP_kimjaehak_019_rgb_unet_noiseprint.md) |
+| EXP_kimjaehak_021_rgb_unet_blur_jpeg | continuation, blur_jpeg | [021 실행·보관 기록](../../docs/rgb_unet/EXP_kimjaehak_021_rgb_unet_blur_jpeg.md) |
 
 위 로컬 실험의 체크포인트는 로컬 보관이며 Drive 업로드는 수행하지 않음. Colab에서 사용할 때는 공유 Drive의 `AI_Forensics/project/models/checkpoints/` 아래 같은 상대 경로로 업로드하고 파일 해시를 대조함. `best.pt`의 `state_dict`를 해당 노트북과 같은 모델 구조에 로드함.
 
